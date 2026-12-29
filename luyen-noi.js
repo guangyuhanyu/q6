@@ -20,7 +20,7 @@
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
   function rb(s) { s = String(s == null ? '' : s); return /<ruby/.test(s) ? s : esc(s); }
   function tron(s) { return String(s == null ? '' : s).replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]+>/g, ''); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/\{[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü ]*\}/g, '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   function giay(n) { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
